@@ -1,0 +1,59 @@
+{
+  "expo": {
+    "name": "heyansh_creation",
+    "slug": "heyansh_creation",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FDF6F0"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.heyanshcreation.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#FDF6F0"
+      },
+      "edgeToEdgeEnabled": true,
+      "predictiveBackGestureEnabled": false,
+      "package": "com.heyanshcreation.app"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "name": "Heyansh Creation",
+      "shortName": "Heyansh",
+      "description": "Premium Women's Fashion — Where Elegance Meets Tradition",
+      "backgroundColor": "#FDF6F0",
+      "themeColor": "#E8A0BF"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "552f0665-e30d-4f11-9ea9-97bc22a22809"
+      }
+    },
+    "updates": {
+      "url": "https://u.expo.dev/552f0665-e30d-4f11-9ea9-97bc22a22809"
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "owner": "arcadalabs",
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
+    "plugins": [
+      "expo-font",
+      "expo-asset",
+      "expo-secure-store"
+    ]
+  }
+}
