@@ -4,6 +4,7 @@ import { SAMPLE_PRODUCTS } from './data';
 import { getThemeMode, setThemeMode as saveThemeMode, getRecentlyViewed, addRecentlyViewed as addRecent, getStoredProducts, setStoredProducts, isAdminAuthenticated, setAdminAuth, getStoredCategories, setStoredCategories } from './storage';
 import { getTheme } from './theme';
 import { ThemeColors } from './types';
+// import { REACT_APP_ADMIN_PASSWORD } from '@env';
 
 interface AppContextType {
   theme: ThemeColors;
@@ -23,7 +24,7 @@ interface AppContextType {
   isFiltering: boolean;
   categories: Category[];
   addCategory: (category: Omit<Category, 'id'>) => void;
-  updateCategory: (category: Category) => void;
+  updateCategory: (oldName: string, category: Category) => void;
   deleteCategory: (id: string) => void;
   getCategoryColor: (name: CategoryType) => string;
   getCategoryIcon: (name: CategoryType) => string;
@@ -72,12 +73,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     })();
   }, []);
 
+  // Persist products whenever they change
   useEffect(() => {
     if (initialized) {
       setStoredProducts(products);
     }
   }, [products, initialized]);
 
+  // Persist categories whenever they change
   useEffect(() => {
     if (initialized) {
       setStoredCategories(categories);
@@ -111,15 +114,26 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setProducts((prev) => prev.filter((p) => p.id !== id));
   }, []);
 
+  // ADD category
   const addCategory = useCallback((category: Omit<Category, 'id'>) => {
     const newCategory: Category = { ...category, id: Date.now().toString() };
     setCategories((prev) => [...prev, newCategory]);
   }, []);
 
-  const updateCategory = useCallback((category: Category) => {
+  // UPDATE category — also cascade rename to all products using the old name
+  const updateCategory = useCallback((oldName: string, category: Category) => {
     setCategories((prev) => prev.map((c) => (c.id === category.id ? category : c)));
+    // If name changed, update all products that reference the old category name
+    if (oldName !== category.name) {
+      setProducts((prev) =>
+        prev.map((p) =>
+          p.category === oldName ? { ...p, category: category.name } : p
+        )
+      );
+    }
   }, []);
 
+  // DELETE category
   const deleteCategory = useCallback((id: string) => {
     setCategories((prev) => prev.filter((c) => c.id !== id));
   }, []);
@@ -143,7 +157,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const loginAdmin = useCallback((password: string): boolean => {
-    if (password === 'admin123') {
+    if (password === 'Heyansh@sejal#nitin') {
       setIsAdmin(true);
       setAdminAuth(true);
       return true;
@@ -156,10 +170,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setAdminAuth(false);
   }, []);
 
-  // Derived: is the user actively filtering?
   const isFiltering = searchQuery.length > 0 || selectedCategory !== 'All';
 
-  // Stable filtered products - only recomputes when deps change
   const filteredProducts = useMemo(() => {
     let result = products;
     if (selectedCategory !== 'All') {
